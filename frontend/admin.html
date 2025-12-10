@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Digital KYC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <div class="dot"></div>
+      <span>Admin Panel</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">User Flow</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Oversight</div>
+          <h2>Active KYC Sessions</h2>
+          <p class="muted">Monitor status, attempts, and update decisions.</p>
+        </div>
+        <button id="refresh">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Step</th>
+              <th>Status</th>
+              <th>Attempts</th>
+              <th>Docs</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="session-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Admin controls for manual decisions and monitoring.</p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+

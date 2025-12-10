@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital KYC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Digital KYC</h1>
+      <p class="subtitle">Finish in under 5 minutes. Stay guided, max 3 attempts per step.</p>
+    </div>
+    <div class="badge">Secure</div>
+  </header>
+
+  <main>
+    <section class="status-card">
+      <div class="progress">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="status-line">
+        <div>
+          <div class="label">Current step</div>
+          <div id="current-step" class="value">Loading...</div>
+        </div>
+        <div>
+          <div class="label">Attempts used</div>
+          <div id="attempts" class="value">-</div>
+        </div>
+        <div>
+          <div class="label">Next</div>
+          <div id="next-step" class="value">-</div>
+        </div>
+      </div>
+      <div id="toast" class="toast" role="alert"></div>
+    </section>
+
+    <section id="forms">
+      <form id="select-form" class="card" data-step="select-document">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 1</div>
+            <h2>Select Document Type</h2>
+            <p>Pick your address and identity proof. PAN + Aadhar are mandatory for digital accounts.</p>
+          </div>
+          <div class="tip">Tip: Have PAN and Aadhar handy. Passport needs ≥ 6 months validity.</div>
+        </div>
+        <div class="grid">
+          <label>Address proof
+            <select name="addressProof" required>
+              <option value="">Choose</option>
+              <option value="aadhar">Aadhar</option>
+              <option value="passport">Passport</option>
+              <option value="voter_id">Voter ID</option>
+            </select>
+          </label>
+          <label>Identity proof
+            <select name="identityProof" required>
+              <option value="">Choose</option>
+              <option value="pan">PAN</option>
+              <option value="aadhar">Aadhar</option>
+              <option value="passport">Passport</option>
+            </select>
+          </label>
+          <label>Passport expiry (only if using passport)
+            <input type="date" name="passportExpiry">
+          </label>
+        </div>
+        <button type="submit">Confirm & Continue</button>
+      </form>
+
+      <form id="scan-form" class="card" data-step="scan-document">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 2</div>
+            <h2>Scan Document</h2>
+            <p>We’ll validate clarity before upload. Target quality ≥ 0.6.</p>
+          </div>
+          <div class="tip">Avoid glare, fill the frame, hold steady. Auto-capture helps reduce errors.</div>
+        </div>
+        <label>Document to scan
+          <select name="docType" required>
+            <option value="">Choose</option>
+            <option value="aadhar">Aadhar</option>
+            <option value="passport">Passport</option>
+            <option value="voter_id">Voter ID</option>
+            <option value="pan">PAN</option>
+          </select>
+        </label>
+        <label>Quality (0 to 1)
+          <input type="range" name="qualityScore" min="0" max="1" step="0.05" value="0.7" oninput="qualityValue.textContent=this.value">
+          <span id="qualityValue" class="pill">0.7</span>
+        </label>
+        <button type="submit">Scan & Continue</button>
+      </form>
+
+      <form id="upload-doc-form" class="card" data-step="upload-document" enctype="multipart/form-data">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 3</div>
+            <h2>Upload Document</h2>
+            <p>Upload the scanned file. We auto-check type and completeness.</p>
+          </div>
+          <div class="tip">Make sure all corners are visible. Use the same document you selected.</div>
+        </div>
+        <label>Document type
+          <select name="docType" required>
+            <option value="">Choose</option>
+            <option value="aadhar">Aadhar</option>
+            <option value="passport">Passport</option>
+            <option value="voter_id">Voter ID</option>
+            <option value="pan">PAN</option>
+          </select>
+        </label>
+        <label class="file-label">Upload file
+          <input type="file" name="file" accept="image/*,application/pdf" required>
+        </label>
+        <button type="submit">Upload & Continue</button>
+      </form>
+
+      <form id="photo-form" class="card" data-step="upload-photo" enctype="multipart/form-data">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 4</div>
+            <h2>Upload Photograph</h2>
+            <p>Straight-on face, neutral light. No filters.</p>
+          </div>
+          <div class="tip">Shoulders visible, plain background works best.</div>
+        </div>
+        <label class="file-label">Upload photograph
+          <input type="file" name="file" accept="image/*" required>
+        </label>
+        <button type="submit">Upload & Continue</button>
+      </form>
+
+      <form id="selfie-form" class="card" data-step="upload-selfie" enctype="multipart/form-data">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 5</div>
+            <h2>Real-time Selfie</h2>
+            <p>Take a live selfie to match your photo.</p>
+          </div>
+          <div class="tip">Center your face; we’ll auto-capture when clear.</div>
+        </div>
+        <label class="file-label">Upload selfie
+          <input type="file" name="file" accept="image/*" required>
+        </label>
+        <button type="submit">Upload & Continue</button>
+      </form>
+
+      <form id="validate-form" class="card" data-step="kyc-validation">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 6</div>
+            <h2>KYC Validation</h2>
+            <p>We’ll verify documents, attempts, and duplicates. Takes ~15s.</p>
+          </div>
+          <div class="tip">Stay on the page. We retry background tasks automatically.</div>
+        </div>
+        <button type="submit">Validate Now</button>
+      </form>
+
+      <div id="final-card" class="card" data-step="final-approval">
+        <div class="card-header">
+          <div>
+            <div class="eyebrow">Step 7</div>
+            <h2>Final Approval</h2>
+            <p>Your KYC result will appear here.</p>
+          </div>
+        </div>
+        <div id="final-status" class="final-status">Pending...</div>
+        <button id="restart">Start New Session</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Need help? Contact support or schedule an assisted call.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
